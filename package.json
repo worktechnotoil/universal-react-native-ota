@@ -51,6 +51,14 @@
     "eas-update",
     "over-the-air"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/worktechnotoil/universal-react-native-ota.git"
+  },
+  "homepage": "https://github.com/worktechnotoil/universal-react-native-ota#readme",
+  "bugs": {
+    "url": "https://github.com/worktechnotoil/universal-react-native-ota/issues"
+  },
   "license": "MIT"
 }
 
