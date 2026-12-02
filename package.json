@@ -1,0 +1,56 @@
+{
+  "name": "@technotoil/universal-react-native-ota",
+  "version": "1.0.0",
+  "description": "Production-ready Universal React Native OTA Update Library for Expo Managed, React Native CLI, and EAS Update",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "react-native": "src/index.ts",
+  "bin": {
+    "universal-ota": "./cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./plugin": {
+      "types": "./plugin/index.d.ts",
+      "default": "./plugin/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "plugin",
+    "cli",
+    "scripts",
+    "android",
+    "ios",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.js"
+  },
+  "peerDependencies": {
+    "expo-updates": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-updates",
+    "ota",
+    "eas-update",
+    "over-the-air"
+  ],
+  "license": "MIT"
+}
+

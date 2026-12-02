@@ -1,0 +1,21 @@
+{
+  "name": "universal-ota-expo-managed-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "App.tsx",
+  "scripts": {
+    "start": "expo start",
+    "prebuild": "expo prebuild",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
+  },
+  "dependencies": {
+    "expo": "*",
+    "expo-updates": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.0.tgz"
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "UniversalOTAExpoManaged",
+    "slug": "universal-ota-expo-managed",
+    "version": "1.0.0",
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 5000,
+      "url": "https://u.expo.dev/7717f51c-9c69-4fde-b3b0-e1c6b1933628"
+    },
+    "android": {
+      "package": "com.technotoil.universalotaexpomanaged"
+    },
+    "ios": {
+      "bundleIdentifier": "com.technotoil.universalotaexpomanaged"
+    },
+    "plugins": [
+      "@technotoil/universal-react-native-ota/plugin"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7717f51c-9c69-4fde-b3b0-e1c6b1933628"
+      }
+    }
+  }
+}

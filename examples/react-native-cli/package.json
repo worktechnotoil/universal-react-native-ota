@@ -1,0 +1,20 @@
+{
+  "name": "universal-ota-rn-cli-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "react-native start",
+    "android": "react-native run-android",
+    "ios": "react-native run-ios"
+  },
+  "dependencies": {
+    "expo": "*",
+    "expo-updates": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.0.tgz"
+  }
+}
+

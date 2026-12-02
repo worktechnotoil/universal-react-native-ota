@@ -1,0 +1,23 @@
+{
+  "name": "universal-ota-eas-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "App.tsx",
+  "scripts": {
+    "start": "expo start",
+    "build:preview": "eas build --profile preview --platform android",
+    "build:production": "eas build --profile production --platform all",
+    "ota:development": "eas update --channel development --message \"Development update\"",
+    "ota:preview": "eas update --channel preview --message \"Preview update\"",
+    "ota:production": "eas update --channel production --message \"Production update\""
+  },
+  "dependencies": {
+    "expo": "*",
+    "expo-updates": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.0.tgz"
+  }
+}
+
