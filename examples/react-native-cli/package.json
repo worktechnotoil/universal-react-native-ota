@@ -15,6 +15,10 @@
     "react-native": "*",
     "react-native-safe-area-context": "*",
     "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.2.tgz"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "latest",
+    "@react-native/metro-config": "latest"
   }
 }
 

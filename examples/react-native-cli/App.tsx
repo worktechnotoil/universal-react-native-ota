@@ -7,7 +7,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <OTAProvider config={{ strategy: 'manual', logLevel: 'debug' }}>
-        <OTADemoScreen title="React Native CLI OTA Demo" />
+        <OTADemoScreen title="React Native CLI OTA Demo 5555" />
       </OTAProvider>
     </SafeAreaProvider>
   );
