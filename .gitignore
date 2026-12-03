@@ -4,6 +4,7 @@ dist/
 .DS_Store
 *.log
 *.tgz
+!examples/**/*.tgz
 
 # Android build artifacts
 android/.gradle/
