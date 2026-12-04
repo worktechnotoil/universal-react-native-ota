@@ -32,23 +32,32 @@ switch (command) {
   case 'configure': {
     const type = detectProjectType();
     console.log(`[universal-ota ${command}] Detected project: ${type}`);
-    if (type === 'react-native-cli') {
-      console.log('[universal-ota] Installing Expo Modules for React Native CLI...');
-      execSync('npx install-expo-modules@latest', { stdio: 'inherit' });
-    }
-    console.log('[universal-ota] Step 1/2: Checking Expo EAS login...');
     try {
-      execSync('npx eas-cli whoami', { stdio: 'inherit' });
-    } catch (_e) {
-      execSync('npx eas-cli login', { stdio: 'inherit' });
+      if (type === 'react-native-cli') {
+        console.log('[universal-ota] Installing Expo Modules for React Native CLI (with legacy-peer-deps)...');
+        execSync('npx install-expo-modules@latest', {
+          stdio: 'inherit',
+          env: { ...process.env, npm_config_legacy_peer_deps: 'true' },
+        });
+      }
+      console.log('[universal-ota] Step 1/2: Checking Expo EAS login...');
+      try {
+        execSync('npx eas-cli whoami', { stdio: 'inherit' });
+      } catch (_e) {
+        execSync('npx eas-cli login', { stdio: 'inherit' });
+      }
+      console.log('[universal-ota] Step 2/2: Configuring EAS Update (projectId & EXUpdatesURL)...');
+      execSync('npx eas-cli update:configure', { stdio: 'inherit' });
+      if (type === 'react-native-cli' && fs.existsSync(path.join(cwd, 'ios'))) {
+        console.log('[universal-ota] Running pod install for iOS...');
+        execSync('cd ios && pod install', { stdio: 'inherit' });
+      }
+      console.log('[universal-ota] Setup complete! Wrap your root app in <OTAProvider>.');
+    } catch (err) {
+      console.error(`[universal-ota] Setup failed: ${err instanceof Error ? err.message : String(err)}`);
+      console.error('[universal-ota] Tip: Run `npx universal-ota doctor` to inspect your project configuration.');
+      process.exit(1);
     }
-    console.log('[universal-ota] Step 2/2: Configuring EAS Update (projectId & EXUpdatesURL)...');
-    execSync('npx eas-cli update:configure', { stdio: 'inherit' });
-    if (type === 'react-native-cli' && fs.existsSync(path.join(cwd, 'ios'))) {
-      console.log('[universal-ota] Running pod install for iOS...');
-      execSync('cd ios && pod install', { stdio: 'inherit' });
-    }
-    console.log('[universal-ota] Setup complete! Wrap your root app in <OTAProvider>.');
     break;
   }
   case 'doctor':
