@@ -49,7 +49,7 @@ export class OTAManager {
       checkOnLaunch: true,
       checkOnForeground: true,
       checkIntervalMs: 120000,
-      confirmBeforeReload: false,
+      confirmBeforeReload: true,
       logLevel: 'info',
       ...config,
     };

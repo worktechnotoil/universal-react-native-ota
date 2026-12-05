@@ -76,7 +76,8 @@ switch (command) {
     break;
   }
   case 'rollback':
-    console.log('[universal-ota rollback] Use `npx eas-cli update:republish` or `npx eas-cli update` to roll back on EAS.');
+    console.log('[universal-ota rollback] Republishing previous update on EAS...');
+    execSync('npx eas-cli update:republish', { stdio: 'inherit' });
     break;
   default:
     console.log('Usage: npx universal-ota <init|doctor|configure|status|check|publish|rollback>');
