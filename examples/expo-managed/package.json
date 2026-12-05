@@ -15,7 +15,7 @@
     "react": "*",
     "react-native": "*",
     "react-native-safe-area-context": "*",
-    "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.3.tgz"
+    "@technotoil/universal-react-native-ota": "file:./technotoil-universal-react-native-ota-1.0.4.tgz"
   }
 }
 
