@@ -1,6 +1,6 @@
 {
   "name": "@technotoil/universal-react-native-ota",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Production-ready Universal React Native OTA Update Library for Expo Managed, React Native CLI, and EAS Update",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
