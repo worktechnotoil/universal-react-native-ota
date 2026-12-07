@@ -64,6 +64,16 @@ function ensureNativeChannelHeaders(channel = 'production') {
     }
     fs.writeFileSync(plistPath, plist, 'utf8');
     console.log(`[universal-ota] Updated Expo.plist with expo-channel-name=${channel}`);
+
+    const iosDir = path.join(cwd, 'ios');
+    const xcodeproj = fs.readdirSync(iosDir).find((f) => f.endsWith('.xcodeproj'));
+    if (xcodeproj) {
+      const pbxPath = path.join(iosDir, xcodeproj, 'project.pbxproj');
+      if (fs.existsSync(pbxPath) && !fs.readFileSync(pbxPath, 'utf8').includes('Expo.plist')) {
+        console.warn('[universal-ota] ⚠️  Expo.plist is NOT in Xcode Copy Bundle Resources (project.pbxproj)!');
+        console.warn('[universal-ota]    Open Xcode → Target → Build Phases → Copy Bundle Resources → Add Expo.plist');
+      }
+    }
   }
 }
 

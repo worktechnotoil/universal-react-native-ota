@@ -54,13 +54,13 @@ export default function App() {
 
 For bare React Native CLI iOS apps:
 1. Ensure `ios/<App>/Supporting/Expo.plist` is added to Xcode **Build Phases → Copy Bundle Resources** (`project.pbxproj`) so it is included in `.ipa` / TestFlight builds.
-2. Ensure `bundleURL()` uses `super.bundleURL()` in Release builds so downloaded OTA bundles load instead of the embedded `main.jsbundle`:
+2. In `AppDelegate.swift` (`#else` Release), return `Bundle.main.url(forResource: "main", withExtension: "jsbundle")` (do **not** call `super.bundleURL()` on `RCTDefaultReactNativeFactoryDelegate` / Expo 57+, as `ExpoReactNativeFactory` handles `EXUpdates` automatically):
 
 ```swift
 #if DEBUG
   return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: ".expo/.virtual-metro-entry")
 #else
-  return super.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+  return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
 #endif
 ```
 
