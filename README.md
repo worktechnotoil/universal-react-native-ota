@@ -50,9 +50,11 @@ export default function App() {
 }
 ```
 
-## Bare React Native CLI (iOS `AppDelegate.swift`)
+## Bare React Native CLI (iOS `AppDelegate.swift` & `Expo.plist`)
 
-For bare React Native CLI iOS apps, ensure `bundleURL()` uses `super.bundleURL()` in Release builds so downloaded OTA bundles load instead of the embedded `main.jsbundle`:
+For bare React Native CLI iOS apps:
+1. Ensure `ios/<App>/Supporting/Expo.plist` is added to Xcode **Build Phases → Copy Bundle Resources** (`project.pbxproj`) so it is included in `.ipa` / TestFlight builds.
+2. Ensure `bundleURL()` uses `super.bundleURL()` in Release builds so downloaded OTA bundles load instead of the embedded `main.jsbundle`:
 
 ```swift
 #if DEBUG
