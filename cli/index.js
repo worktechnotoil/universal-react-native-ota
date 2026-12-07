@@ -27,6 +27,46 @@ function runDoctor() {
   console.log(`[universal-ota doctor] eas.json: ${hasEas ? 'found' : 'missing'}`);
 }
 
+function findExpoPlist() {
+  const iosDir = path.join(cwd, 'ios');
+  if (!fs.existsSync(iosDir)) return null;
+  for (const entry of fs.readdirSync(iosDir)) {
+    const candidate = path.join(iosDir, entry, 'Supporting', 'Expo.plist');
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+function ensureNativeChannelHeaders(channel = 'production') {
+  const manifestPath = path.join(cwd, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
+  if (fs.existsSync(manifestPath)) {
+    let xml = fs.readFileSync(manifestPath, 'utf8');
+    const metaTag = `<meta-data android:name="expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY" android:value="{&quot;expo-channel-name&quot;:&quot;${channel}&quot;}"/>`;
+    const metaRegex = /<meta-data\s+android:name="expo\.modules\.updates\.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY"[^>]*\/>/;
+    if (metaRegex.test(xml)) {
+      xml = xml.replace(metaRegex, metaTag);
+    } else if (xml.includes('</application>')) {
+      xml = xml.replace('</application>', `    ${metaTag}\n  </application>`);
+    }
+    fs.writeFileSync(manifestPath, xml, 'utf8');
+    console.log(`[universal-ota] Updated AndroidManifest.xml with expo-channel-name=${channel}`);
+  }
+
+  const plistPath = findExpoPlist();
+  if (plistPath) {
+    let plist = fs.readFileSync(plistPath, 'utf8');
+    const headersBlock = `<key>EXUpdatesRequestHeaders</key>\n  <dict>\n    <key>expo-channel-name</key>\n    <string>${channel}</string>\n  </dict>`;
+    const headersRegex = /<key>EXUpdatesRequestHeaders<\/key>\s*<dict>[\s\S]*?<\/dict>/;
+    if (headersRegex.test(plist)) {
+      plist = plist.replace(headersRegex, headersBlock);
+    } else if (plist.includes('</dict>\n</plist>')) {
+      plist = plist.replace('</dict>\n</plist>', `  ${headersBlock}\n</dict>\n</plist>`);
+    }
+    fs.writeFileSync(plistPath, plist, 'utf8');
+    console.log(`[universal-ota] Updated Expo.plist with expo-channel-name=${channel}`);
+  }
+}
+
 switch (command) {
   case 'init':
   case 'configure': {
@@ -48,6 +88,7 @@ switch (command) {
       }
       console.log('[universal-ota] Step 2/2: Configuring EAS Update (projectId & EXUpdatesURL)...');
       execSync('npx eas-cli update:configure', { stdio: 'inherit' });
+      ensureNativeChannelHeaders(process.argv[3] || 'production');
       if (type === 'react-native-cli' && fs.existsSync(path.join(cwd, 'ios'))) {
         console.log('[universal-ota] Running pod install for iOS...');
         execSync('cd ios && pod install', { stdio: 'inherit' });
@@ -71,6 +112,7 @@ switch (command) {
   case 'publish': {
     const channel = process.argv[3] || 'production';
     const message = process.argv[4] || 'OTA update';
+    ensureNativeChannelHeaders(channel);
     console.log(`[universal-ota publish] Publishing to channel "${channel}"...`);
     execSync(`npx eas-cli update --channel ${channel} --message "${message}"`, { stdio: 'inherit' });
     break;
